@@ -130,7 +130,7 @@ cp .env.example .env
 # Edit .env and set: ANTHROPIC_API_KEY=your_key_here
 ```
 
-Start the backend API server:
+Start the backend API server
 ```bash
 # From the backend directory:
 uvicorn app.main:app --reload
