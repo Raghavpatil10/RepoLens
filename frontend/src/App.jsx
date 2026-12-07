@@ -236,6 +236,7 @@ function App() {
             <Cpu size={14} />
           </div>
         </div>
+        {loading && <div className="top-bar-progress" aria-hidden="true" />}
       </header>
 
       <main className="main-content">

@@ -338,6 +338,23 @@ h1, h2, h3, h4, .retro-font {
   flex-shrink: 0;
 }
 
+.top-bar-progress {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), var(--color-white), transparent);
+  box-shadow: 0 0 10px var(--color-cyan);
+  animation: topbar-scan 1.3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes topbar-scan {
+  0% { left: -35%; }
+  100% { left: 100%; }
+}
+
 @media (max-width: 640px) {
   .top-bar {
     padding: 0 0.75rem;
