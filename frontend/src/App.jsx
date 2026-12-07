@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search, Cpu, GitBranch } from 'lucide-react';
+import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search, Cpu, GitBranch, Menu, X } from 'lucide-react';
 import WorkflowDiagram from './WorkflowDiagram';
 import './index.css';
 
@@ -91,6 +91,7 @@ function App() {
   const [filterTab, setFilterTab] = useState('ALL'); // 'ALL' | 'CRITICAL' | 'SECURITY' | 'QUALITY'
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scanCount, setScanCount] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchInputRef = useRef(null);
 
   useEffect(() => {
@@ -126,6 +127,7 @@ function App() {
   };
 
   const scrollToFindings = () => {
+    setMobileMenuOpen(false);
     const el = document.getElementById('findings-section');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -144,6 +146,7 @@ function App() {
   const repoSlug = getRepoSlug(repoUrl);
 
   const focusScanner = () => {
+    setMobileMenuOpen(false);
     scrollToTop();
     setTimeout(() => {
       if (searchInputRef.current) {
@@ -153,12 +156,14 @@ function App() {
   };
 
   const loadDemoRepo = () => {
+    setMobileMenuOpen(false);
     setRepoUrl('https://github.com/pallets/flask');
     setError(null);
     focusScanner();
   };
 
   const handleReset = () => {
+    setMobileMenuOpen(false);
     setRepoUrl('');
     setResult(null);
     setError(null);
@@ -286,9 +291,59 @@ function App() {
           <div className="avatar" aria-hidden="true">
             <Cpu size={14} />
           </div>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
         </div>
         {loading && <div className="top-bar-progress" aria-hidden="true" />}
       </header>
+
+      {mobileMenuOpen && (
+        <div className="mobile-nav-drawer">
+          <div className="mobile-drawer-row">
+            <div className={`system-status-pill retro-font ${loading ? 'scanning' : error ? 'error' : result ? 'complete' : 'ready'}`}>
+              <span className="status-led" />
+              <span className="status-text">
+                {loading ? 'SCANNING REPO...' : error ? 'SCAN ERROR' : result ? 'SCAN COMPLETE' : 'SYSTEM READY'}
+              </span>
+            </div>
+            {repoSlug && (
+              <div className="repo-target-chip" title={repoUrl}>
+                <GitBranch size={11} />
+                <span>{repoSlug}</span>
+              </div>
+            )}
+          </div>
+          <div className="mobile-drawer-actions">
+            <button type="button" className="nav-btn" onClick={focusScanner}>
+              <Search size={12} />
+              <span>SCAN</span>
+            </button>
+            <button type="button" className="nav-btn nav-btn-demo" onClick={loadDemoRepo} disabled={loading}>
+              <Zap size={12} />
+              <span>DEMO</span>
+            </button>
+            {result && (
+              <button type="button" className="nav-btn nav-btn-findings" onClick={scrollToFindings}>
+                <Bug size={12} />
+                <span>FINDINGS ({result.issues.length + result.security.length})</span>
+              </button>
+            )}
+            {(result || error || repoUrl) && (
+              <button type="button" className="nav-btn nav-btn-reset" onClick={handleReset} disabled={loading}>
+                <RotateCcw size={12} />
+                <span>CLEAR</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <main className="main-content">
         <div className="title-area">
