@@ -160,7 +160,15 @@ function App() {
             <span className="brand-subtext">ARCADE SECURITY SCANNER</span>
           </span>
         </button>
-        <div className="nav-buttons">
+        <div className="top-bar-center">
+          <div className={`system-status-pill retro-font ${loading ? 'scanning' : error ? 'error' : result ? 'complete' : 'ready'}`}>
+            <span className="status-led" />
+            <span className="status-text">
+              {loading ? 'SCANNING REPO...' : error ? 'SCAN ERROR' : result ? 'SCAN COMPLETE' : 'SYSTEM READY'}
+            </span>
+          </div>
+          <div className="nav-buttons">
+          </div>
         </div>
         <div className="top-bar-right">
           <span className="user-label">USERNAME<br />999_</span>

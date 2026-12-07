@@ -186,6 +186,76 @@ h1, h2, h3, h4, .retro-font {
   letter-spacing: 0.8px;
 }
 
+.top-bar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.system-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  background: rgba(17, 17, 22, 0.9);
+  border: 1px solid #2d2d38;
+  font-size: 0.48rem;
+  letter-spacing: 0.6px;
+  color: var(--color-gray);
+  white-space: nowrap;
+}
+
+.status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-green);
+  box-shadow: 0 0 6px var(--color-green);
+  flex-shrink: 0;
+}
+
+.system-status-pill.ready {
+  border-color: rgba(57, 255, 20, 0.35);
+  color: var(--color-green);
+}
+
+.system-status-pill.scanning {
+  border-color: rgba(0, 240, 255, 0.55);
+  color: var(--color-cyan);
+}
+.system-status-pill.scanning .status-led {
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+  animation: pulse-led 0.8s infinite;
+}
+
+.system-status-pill.complete {
+  border-color: rgba(0, 240, 255, 0.45);
+  color: var(--color-cyan);
+}
+.system-status-pill.complete .status-led {
+  background: var(--color-cyan);
+  box-shadow: 0 0 6px var(--color-cyan);
+}
+
+.system-status-pill.error {
+  border-color: rgba(255, 0, 60, 0.6);
+  color: var(--color-magenta);
+}
+.system-status-pill.error .status-led {
+  background: var(--color-magenta);
+  box-shadow: 0 0 8px var(--color-magenta);
+  animation: pulse-led 1s infinite;
+}
+
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
 .nav-buttons {
   display: flex;
   gap: 10px;
