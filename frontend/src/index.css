@@ -258,22 +258,42 @@ h1, h2, h3, h4, .retro-font {
 
 .nav-buttons {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
 
 .nav-btn {
-  background-color: #000;
+  background-color: #111116;
   color: var(--color-gray);
   border: 1px solid var(--border-color);
   font-family: 'Press Start 2P', cursive;
-  font-size: 0.5rem;
-  padding: 8px 12px;
+  font-size: 0.48rem;
+  padding: 7px 10px;
   cursor: pointer;
   transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
 }
-.nav-btn:hover, .nav-btn.active {
-  color: var(--color-white);
-  border-color: var(--color-white);
+.nav-btn:hover:not(:disabled), .nav-btn.active {
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
+}
+.nav-btn-demo:hover:not(:disabled) {
+  color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 8px rgba(252, 238, 10, 0.25);
+}
+.nav-btn-reset:hover:not(:disabled) {
+  color: var(--color-magenta);
+  border-color: var(--color-magenta);
+  box-shadow: 0 0 8px rgba(255, 0, 60, 0.25);
+}
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .top-bar-right {

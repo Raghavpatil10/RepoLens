@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search } from 'lucide-react';
 import WorkflowDiagram from './WorkflowDiagram';
 import './index.css';
 
@@ -90,6 +90,7 @@ function App() {
   const [error, setError] = useState(null);
   const [filterTab, setFilterTab] = useState('ALL'); // 'ALL' | 'CRITICAL' | 'SECURITY' | 'QUALITY'
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -106,6 +107,29 @@ function App() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const focusScanner = () => {
+    scrollToTop();
+    setTimeout(() => {
+      if (searchInputRef.current) {
+        searchInputRef.current.focus();
+      }
+    }, 150);
+  };
+
+  const loadDemoRepo = () => {
+    setRepoUrl('https://github.com/pallets/flask');
+    setError(null);
+    focusScanner();
+  };
+
+  const handleReset = () => {
+    setRepoUrl('');
+    setResult(null);
+    setError(null);
+    setFilterTab('ALL');
+    focusScanner();
   };
 
   const handleAnalyze = async () => {
@@ -168,6 +192,37 @@ function App() {
             </span>
           </div>
           <div className="nav-buttons">
+            <button
+              type="button"
+              className="nav-btn"
+              onClick={focusScanner}
+              title="Focus Repository Input"
+            >
+              <Search size={11} />
+              <span>SCAN</span>
+            </button>
+            <button
+              type="button"
+              className="nav-btn nav-btn-demo"
+              onClick={loadDemoRepo}
+              disabled={loading}
+              title="Fill Demo Repository URL"
+            >
+              <Zap size={11} />
+              <span>DEMO</span>
+            </button>
+            {(result || error || repoUrl) && (
+              <button
+                type="button"
+                className="nav-btn nav-btn-reset"
+                onClick={handleReset}
+                disabled={loading}
+                title="Reset Scanner"
+              >
+                <RotateCcw size={11} />
+                <span>CLEAR</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="top-bar-right">
@@ -187,6 +242,7 @@ function App() {
 
         <div className="search-container">
           <input
+            ref={searchInputRef}
             type="text"
             className="search-input"
             placeholder="Enter GitHub Repository URL..."
