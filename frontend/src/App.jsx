@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints } from 'lucide-react';
+import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal } from 'lucide-react';
 import WorkflowDiagram from './WorkflowDiagram';
 import './index.css';
 
@@ -144,10 +144,22 @@ function App() {
   return (
     <div className="app-container">
       <header className="top-bar">
-        <div className="top-bar-left">
-          <div className="logo-icon"></div>
-          <span className="brand-text">REPOLENS<br /><span className="brand-subtext">ARCADE SECURITY SCANNER</span></span>
-        </div>
+        <button
+          type="button"
+          className="top-bar-left brand-home-btn"
+          onClick={scrollToTop}
+          aria-label="RepoLens Home"
+        >
+          <div className="logo-icon">
+            <Terminal size={15} strokeWidth={2.5} />
+          </div>
+          <span className="brand-text">
+            <span className="brand-title-row">
+              REPOLENS <span className="brand-version">v2.0</span>
+            </span>
+            <span className="brand-subtext">ARCADE SECURITY SCANNER</span>
+          </span>
+        </button>
         <div className="nav-buttons">
         </div>
         <div className="top-bar-right">
