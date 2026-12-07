@@ -421,6 +421,15 @@ h1, h2, h3, h4, .retro-font {
   display: none;
 }
 
+@media (max-width: 1140px) {
+  .nav-kbd {
+    display: none;
+  }
+  .repo-target-chip {
+    max-width: 130px;
+  }
+}
+
 @media (max-width: 900px) {
   .top-bar-center {
     display: none;
@@ -430,7 +439,7 @@ h1, h2, h3, h4, .retro-font {
   }
   .mobile-nav-drawer {
     position: sticky;
-    top: 52px;
+    top: calc(52px + var(--safe-top));
     z-index: 99;
     display: flex;
     flex-direction: column;
@@ -462,34 +471,50 @@ h1, h2, h3, h4, .retro-font {
 
 @media (max-width: 640px) {
   .top-bar {
-    padding: 0 0.75rem;
+    padding: calc(0.4rem + var(--safe-top)) 0.75rem 0.4rem;
     height: auto;
-    min-height: 44px;
-    padding-top: var(--safe-top);
+    min-height: 50px;
+  }
+  .mobile-nav-drawer {
+    top: calc(50px + var(--safe-top));
+  }
+  .logo-icon {
+    width: 24px;
+    height: 24px;
   }
   .brand-text {
-    font-size: 0.5rem;
+    font-size: 0.52rem;
     letter-spacing: 0.5px;
   }
+  .brand-subtext {
+    font-size: 0.38rem;
+  }
   .top-bar-right {
-    font-size: 0.5rem;
+    font-size: 0.48rem;
     gap: 8px;
   }
   .avatar {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
 }
 
 @media (max-width: 440px) {
-  .brand-subtext {
+  .brand-subtext,
+  .brand-version {
     display: none;
   }
   .brand-text {
     font-size: 0.55rem;
   }
+  .hud-stat-label {
+    font-size: 0.38rem;
+  }
   .user-label {
-    font-size: 0.45rem;
+    font-size: 0.38rem;
+  }
+  .avatar {
+    display: none;
   }
 }
 
