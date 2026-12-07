@@ -83,6 +83,95 @@ const FindingCard = ({ finding, isSecurity }) => {
   );
 };
 
+const SystemStatusPill = ({ loading, error, result }) => {
+  const statusClass = loading ? 'scanning' : error ? 'error' : result ? 'complete' : 'ready';
+  const statusLabel = loading
+    ? 'SCANNING REPO...'
+    : error
+      ? 'SCAN ERROR'
+      : result
+        ? 'SCAN COMPLETE'
+        : 'SYSTEM READY';
+
+  return (
+    <div className={`system-status-pill retro-font ${statusClass}`}>
+      <span className="status-led" />
+      <span className="status-text">{statusLabel}</span>
+    </div>
+  );
+};
+
+const RepoTargetChip = ({ repoSlug, repoUrl }) => {
+  if (!repoSlug) return null;
+  return (
+    <div className="repo-target-chip" title={repoUrl}>
+      <GitBranch size={11} />
+      <span>{repoSlug}</span>
+    </div>
+  );
+};
+
+const TopBarNavButtons = ({
+  showShortcut,
+  loading,
+  result,
+  error,
+  repoUrl,
+  onFocusScanner,
+  onLoadDemo,
+  onScrollToFindings,
+  onReset,
+}) => {
+  const iconSize = showShortcut ? 11 : 12;
+  return (
+    <>
+      <button
+        type="button"
+        className="nav-btn"
+        onClick={onFocusScanner}
+        title="Focus Repository Input (Press /)"
+      >
+        <Search size={iconSize} />
+        <span>SCAN</span>
+        {showShortcut && <kbd className="nav-kbd">/</kbd>}
+      </button>
+      <button
+        type="button"
+        className="nav-btn nav-btn-demo"
+        onClick={onLoadDemo}
+        disabled={loading}
+        title="Fill Demo Repository URL"
+      >
+        <Zap size={iconSize} />
+        <span>DEMO</span>
+      </button>
+      {result && (
+        <button
+          type="button"
+          className="nav-btn nav-btn-findings"
+          onClick={onScrollToFindings}
+          title="Jump to Findings"
+        >
+          <Bug size={iconSize} />
+          <span>FINDINGS ({result.issues.length + result.security.length})</span>
+        </button>
+      )}
+      {(result || error || repoUrl) && (
+        <button
+          type="button"
+          className="nav-btn nav-btn-reset"
+          onClick={onReset}
+          disabled={loading}
+          title="Reset Scanner"
+        >
+          <RotateCcw size={iconSize} />
+          <span>CLEAR</span>
+        </button>
+      )}
+    </>
+  );
+};
+
 function App() {
   const [repoUrl, setRepoUrl] = useState('');
   const [loading, setLoading] = useState(false);
@@ -225,62 +314,20 @@ function App() {
           </span>
         </button>
         <div className="top-bar-center">
-          <div className={`system-status-pill retro-font ${loading ? 'scanning' : error ? 'error' : result ? 'complete' : 'ready'}`}>
-            <span className="status-led" />
-            <span className="status-text">
-              {loading ? 'SCANNING REPO...' : error ? 'SCAN ERROR' : result ? 'SCAN COMPLETE' : 'SYSTEM READY'}
-            </span>
-          </div>
-          {repoSlug && (
-            <div className="repo-target-chip" title={repoUrl}>
-              <GitBranch size={11} />
-              <span>{repoSlug}</span>
-            </div>
-          )}
+          <SystemStatusPill loading={loading} error={error} result={result} />
+          <RepoTargetChip repoSlug={repoSlug} repoUrl={repoUrl} />
           <div className="nav-buttons">
-            <button
-              type="button"
-              className="nav-btn"
-              onClick={focusScanner}
-              title="Focus Repository Input (Press /)"
-            >
-              <Search size={11} />
-              <span>SCAN</span>
-              <kbd className="nav-kbd">/</kbd>
-            </button>
-            <button
-              type="button"
-              className="nav-btn nav-btn-demo"
-              onClick={loadDemoRepo}
-              disabled={loading}
-              title="Fill Demo Repository URL"
-            >
-              <Zap size={11} />
-              <span>DEMO</span>
-            </button>
-            {result && (
-              <button
-                type="button"
-                className="nav-btn nav-btn-findings"
-                onClick={scrollToFindings}
-                title="Jump to Findings"
-              >
-                <Bug size={11} />
-                <span>FINDINGS ({result.issues.length + result.security.length})</span>
-              </button>
-            )}
-            {(result || error || repoUrl) && (
-              <button
-                type="button"
-                className="nav-btn nav-btn-reset"
-                onClick={handleReset}
-                disabled={loading}
-                title="Reset Scanner"
-              >
-                <RotateCcw size={11} />
-                <span>CLEAR</span>
-              </button>
-            )}
+            <TopBarNavButtons
+              showShortcut
+              loading={loading}
+              result={result}
+              error={error}
+              repoUrl={repoUrl}
+              onFocusScanner={focusScanner}
+              onLoadDemo={loadDemoRepo}
+              onScrollToFindings={scrollToFindings}
+              onReset={handleReset}
+            />
           </div>
         </div>
         <div className="top-bar-right">
@@ -307,40 +354,21 @@ function App() {
       {mobileMenuOpen && (
         <div className="mobile-nav-drawer">
           <div className="mobile-drawer-row">
-            <div className={`system-status-pill retro-font ${loading ? 'scanning' : error ? 'error' : result ? 'complete' : 'ready'}`}>
-              <span className="status-led" />
-              <span className="status-text">
-                {loading ? 'SCANNING REPO...' : error ? 'SCAN ERROR' : result ? 'SCAN COMPLETE' : 'SYSTEM READY'}
-              </span>
-            </div>
-            {repoSlug && (
-              <div className="repo-target-chip" title={repoUrl}>
-                <GitBranch size={11} />
-                <span>{repoSlug}</span>
-              </div>
-            )}
+            <SystemStatusPill loading={loading} error={error} result={result} />
+            <RepoTargetChip repoSlug={repoSlug} repoUrl={repoUrl} />
           </div>
           <div className="mobile-drawer-actions">
-            <button type="button" className="nav-btn" onClick={focusScanner}>
-              <Search size={12} />
-              <span>SCAN</span>
-            </button>
-            <button type="button" className="nav-btn nav-btn-demo" onClick={loadDemoRepo} disabled={loading}>
-              <Zap size={12} />
-              <span>DEMO</span>
-            </button>
-            {result && (
-              <button type="button" className="nav-btn nav-btn-findings" onClick={scrollToFindings}>
-                <Bug size={12} />
-                <span>FINDINGS ({result.issues.length + result.security.length})</span>
-              </button>
-            )}
-            {(result || error || repoUrl) && (
-              <button type="button" className="nav-btn nav-btn-reset" onClick={handleReset} disabled={loading}>
-                <RotateCcw size={12} />
-                <span>CLEAR</span>
-              </button>
-            )}
+            <TopBarNavButtons
+              showShortcut={false}
+              loading={loading}
+              result={result}
+              error={error}
+              repoUrl={repoUrl}
+              onFocusScanner={focusScanner}
+              onLoadDemo={loadDemoRepo}
+              onScrollToFindings={scrollToFindings}
+              onReset={handleReset}
+            />
           </div>
         </div>
       )}
