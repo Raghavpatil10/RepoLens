@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search } from 'lucide-react';
+import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search, Cpu } from 'lucide-react';
 import WorkflowDiagram from './WorkflowDiagram';
 import './index.css';
 
@@ -90,6 +90,7 @@ function App() {
   const [error, setError] = useState(null);
   const [filterTab, setFilterTab] = useState('ALL'); // 'ALL' | 'CRITICAL' | 'SECURITY' | 'QUALITY'
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scanCount, setScanCount] = useState(0);
   const searchInputRef = useRef(null);
 
   useEffect(() => {
@@ -158,6 +159,7 @@ function App() {
 
       const data = await response.json();
       setResult(data);
+      setScanCount((prev) => prev + 1);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -226,8 +228,13 @@ function App() {
           </div>
         </div>
         <div className="top-bar-right">
-          <span className="user-label">USERNAME<br />999_</span>
-          <div className="avatar"></div>
+          <div className="hud-stats">
+            <span className="hud-stat-label">SCANS: {scanCount}</span>
+            <span className="user-label">OP-999_</span>
+          </div>
+          <div className="avatar" aria-hidden="true">
+            <Cpu size={14} />
+          </div>
         </div>
       </header>
 
