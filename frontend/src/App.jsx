@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search, Cpu } from 'lucide-react';
+import { TriangleAlert, Bug, ShieldAlert, Code2, Waypoints, Terminal, Zap, RotateCcw, Search, Cpu, GitBranch } from 'lucide-react';
 import WorkflowDiagram from './WorkflowDiagram';
 import './index.css';
 
@@ -110,6 +110,24 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollToFindings = () => {
+    const el = document.getElementById('findings-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const getRepoSlug = (url) => {
+    if (!url) return '';
+    const match = url.trim().match(/github\.com\/([^/\s]+\/[^/\s#?]+)/i);
+    if (match && match[1]) {
+      return match[1].replace(/\.git$/i, '');
+    }
+    return '';
+  };
+
+  const repoSlug = getRepoSlug(repoUrl);
+
   const focusScanner = () => {
     scrollToTop();
     setTimeout(() => {
@@ -193,6 +211,12 @@ function App() {
               {loading ? 'SCANNING REPO...' : error ? 'SCAN ERROR' : result ? 'SCAN COMPLETE' : 'SYSTEM READY'}
             </span>
           </div>
+          {repoSlug && (
+            <div className="repo-target-chip" title={repoUrl}>
+              <GitBranch size={11} />
+              <span>{repoSlug}</span>
+            </div>
+          )}
           <div className="nav-buttons">
             <button
               type="button"
@@ -213,6 +237,17 @@ function App() {
               <Zap size={11} />
               <span>DEMO</span>
             </button>
+            {result && (
+              <button
+                type="button"
+                className="nav-btn nav-btn-findings"
+                onClick={scrollToFindings}
+                title="Jump to Findings"
+              >
+                <Bug size={11} />
+                <span>FINDINGS ({result.issues.length + result.security.length})</span>
+              </button>
+            )}
             {(result || error || repoUrl) && (
               <button
                 type="button"
@@ -345,7 +380,7 @@ function App() {
               });
 
               return (
-                <div className="findings-section">
+                <div id="findings-section" className="findings-section">
                   <div className="filter-tabs-container">
                     <button
                       className={`filter-tab retro-font ${filterTab === 'ALL' ? 'active' : ''}`}
