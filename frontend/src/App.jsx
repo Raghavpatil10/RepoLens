@@ -106,6 +106,21 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = event.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || event.target?.isContentEditable) return;
+      event.preventDefault();
+      if (searchInputRef.current) {
+        searchInputRef.current.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -222,10 +237,11 @@ function App() {
               type="button"
               className="nav-btn"
               onClick={focusScanner}
-              title="Focus Repository Input"
+              title="Focus Repository Input (Press /)"
             >
               <Search size={11} />
               <span>SCAN</span>
+              <kbd className="nav-kbd">/</kbd>
             </button>
             <button
               type="button"
