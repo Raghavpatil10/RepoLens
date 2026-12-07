@@ -97,14 +97,22 @@ h1, h2, h3, h4, .retro-font {
 
 /* Top Navigation Bar */
 .top-bar {
-  background-color: var(--color-magenta);
-  color: black;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 14, 18, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-white);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 1rem;
-  height: 40px;
+  padding: 0.45rem 1.25rem;
+  padding-top: calc(0.45rem + var(--safe-top));
+  min-height: 52px;
   border-bottom: 2px solid var(--color-magenta);
+  box-shadow: 0 2px 14px rgba(255, 0, 60, 0.2);
+  gap: 12px;
 }
 
 .top-bar-left {
